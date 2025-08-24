@@ -1,0 +1,70 @@
+You are an expert full-stack developer. Build a comprehensive web application for real estate collaboration with the following roles, features, and workflows.
+
+Target Users & Roles
+Lawyer/Legal Advisors
+
+Builders/Architects
+
+Agents/Bookers
+
+Clients
+
+Core Functionalities
+1. Client Records & Legal Document Tracking
+
+Maintain client records (name, registration/doc number, document types such as sale deed, leave & license, will, special cases, etc.)
+
+2. Property Valuation Module
+
+Calculate valuation using rate (per sq.m), area (carpet/buildup), and floor-based premium (e.g. +5% for 5th–10th floors).
+
+Formula support: buildup area = carpet area × 1.2
+
+Auto-calculate stamp duty and all relevant registration charges.
+
+3. Legal Document Creation
+
+Enable creation of new/amended documents, enforce completion flow/validation for legal processes.
+
+4. Builder/Architect Dashboard
+
+Track FSI (Floor Space Index) via a dedicated module.
+
+Dashboard visualizes project sales, progress, and documentation status.
+
+5. Agent/Booker Management
+
+Agents link clients to properties, manage bookings.
+
+Maintain a booking database showing client–property-agent relationships.
+
+6. Client Portal
+
+"My Property" dashboard for clients.
+
+View property details, availability, registration and payment status, sale deed progress.
+
+Key Interactions
+Builders and legal advisors can collaborate/manage case flows.
+
+Agents/bookers bridge between clients and properties; workflow shows this linkage.
+
+All actions are securely logged and role-restricted.
+
+Sample UI/UX and Modules
+Responsive, modern dashboards for each user role.
+
+Admin panel for record/document supervision.
+
+Search and filtering for properties and client records.
+
+Tech Stack (suggested)
+Frontend: React.js + Vite + Redux Toolkit + Tailwind CSS
+
+Backend: Node.js + Express + MongoDB (or PostgreSQL), JWT Auth, REST API
+
+Visualization: D3.js or Recharts for analytics/charts
+
+Testing: Jest + React Testing Library
+
+Generate a full code scaffold, sample modules, database models, APIs, and setup scripts. Project should be ready for immediate development and further customization.
