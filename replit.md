@@ -2,9 +2,7 @@
 
 ## Overview
 
-RealEstate Collab is a comprehensive web application designed to facilitate collaboration between lawyers, builders, agents, and clients in real estate transactions. The platform provides role-based functionality for managing properties, legal documents, payments, valuations, and client relationships throughout the real estate process.
-
-The application serves as a centralized hub where different stakeholders can collaborate on property deals, track legal documentation progress, manage payment schedules, and maintain comprehensive client records. Key features include property valuation calculations, FSI tracking for builders, legal document workflows, and client portfolio management.
+RealEstate Collab is a comprehensive web application designed to facilitate collaboration between lawyers, builders, agents, and clients in real estate transactions. The platform provides role-based functionality for managing property deals, legal documentation, payment tracking, and client relationships. The system enables seamless coordination between different stakeholders throughout the real estate transaction lifecycle, from initial property valuation to final registration and payment completion.
 
 ## User Preferences
 
@@ -22,7 +20,7 @@ The client application is built with React 18 using TypeScript and modern toolin
 - **Build Tool**: Vite for fast development and optimized production builds
 - **Forms**: React Hook Form with Zod validation for type-safe form handling
 
-The frontend uses a layered architecture with components, pages, hooks, and utilities properly organized. The design system is based on shadcn/ui components with extensive customization through CSS variables and Tailwind configuration.
+The frontend uses a layered architecture with components, pages, hooks, and utilities properly organized. The design system is based on shadcn/ui components with extensive customization through CSS variables for theming.
 
 ### Backend Architecture
 The server follows a REST API design built on Node.js with Express:
@@ -48,66 +46,53 @@ The authentication system supports four user roles: lawyer, builder, agent, and 
 ### Data Storage
 The application uses PostgreSQL as the primary database with Drizzle ORM:
 
-- **Database**: PostgreSQL for robust relational data storage
-- **ORM**: Drizzle ORM for type-safe database queries and migrations
-- **Connection**: Neon serverless PostgreSQL with WebSocket support for scalability
-- **Schema**: Well-structured relational schema with proper foreign keys and constraints
+- **Database**: PostgreSQL with Neon serverless for scalable cloud hosting
+- **ORM**: Drizzle ORM for type-safe database operations and migrations
+- **Schema**: Centralized schema definition in TypeScript with Zod validation
+- **Relations**: Proper foreign key relationships between users, properties, bookings, and documents
 
-The database schema includes tables for users, properties, clients, bookings, documents, payments, and activities, with appropriate relationships and indexes for performance.
+The database schema supports complex real estate workflows including property management, client records, booking tracking, document management, payment processing, and activity logging.
 
-### Property Valuation Engine
-The system includes a sophisticated property valuation calculation system:
+### Property Valuation System
+A specialized calculation engine for property valuations:
 
-- **Base Calculation**: Uses carpet area, buildup area (carpet × 1.2), and rate per square foot
-- **Floor Premium**: Configurable percentage increases based on floor level
-- **Additional Costs**: Automatic calculation of stamp duty and registration fees
-- **Formula Support**: Built-in business logic for standard real estate calculations
+- **Formula Engine**: Built-up area calculation (carpet area × 1.2) with floor-based premiums
+- **Rate Management**: Configurable rates per square foot with location-based adjustments
+- **Charge Calculation**: Automatic stamp duty and registration fee computation
+- **Validation**: Input validation and error handling for calculation accuracy
 
-This provides lawyers and agents with accurate property valuations for legal documentation and client consultations.
+### Role-Based Dashboard System
+Different user roles see customized interfaces:
 
-### Real-time Features
-The application supports real-time updates and notifications:
-
-- **Activity Tracking**: Comprehensive logging of user actions and system events
-- **Progress Monitoring**: Real-time updates on document completion and payment status
-- **Notification System**: Toast notifications for user feedback and status updates
-
-### Development Tools
-The project includes comprehensive development tooling:
-
-- **Type Safety**: Full TypeScript coverage across frontend and backend
-- **Code Quality**: ESLint and Prettier for consistent code formatting
-- **Build Process**: Optimized build pipeline with code splitting and tree shaking
-- **Development Experience**: Hot module replacement and error overlays for rapid development
+- **Client Portal**: Property dashboard with booking status, payment tracking, and document access
+- **Agent Interface**: Client management, property linking, and booking coordination
+- **Builder Dashboard**: FSI tracking, project sales visualization, and progress monitoring
+- **Lawyer Portal**: Legal document management, case flow tracking, and client records
 
 ## External Dependencies
 
-### Database and Storage
-- **Neon Database**: Serverless PostgreSQL hosting with automatic scaling and backup
-- **Drizzle ORM**: Type-safe database toolkit with automatic migration generation
-- **connect-pg-simple**: PostgreSQL session store for Express sessions
+### Database Services
+- **Neon PostgreSQL**: Serverless PostgreSQL database for primary data storage
+- **Connect PG Simple**: PostgreSQL session store for Express sessions
 
-### Authentication and Security
-- **Replit OIDC**: OpenID Connect authentication provider for seamless user management
-- **Passport.js**: Authentication middleware with strategy-based approach
-- **Express Session**: Secure session management with encrypted cookies
+### Authentication
+- **Replit OIDC**: OpenID Connect authentication provider
+- **Passport.js**: Authentication middleware with OpenID Connect strategy
 
-### UI and Frontend Libraries
-- **Radix UI**: Headless component primitives for accessible UI components
-- **shadcn/ui**: Pre-built component library based on Radix UI with consistent styling
-- **Lucide React**: Modern icon library with comprehensive real estate and business icons
-- **TanStack Query**: Powerful data synchronization and caching library for API state
+### UI Libraries
+- **Radix UI**: Accessible component primitives for complex UI components
+- **Shadcn/ui**: Pre-built component library built on Radix UI
+- **Lucide React**: Icon library for consistent iconography
 
-### Development and Build Tools
-- **Vite**: Next-generation frontend build tool with fast HMR and optimized builds
-- **TypeScript**: Static type checking across the entire application stack
-- **Tailwind CSS**: Utility-first CSS framework with extensive customization options
-- **React Hook Form**: Performant forms library with built-in validation support
+### Development Tools
+- **Vite**: Build tool and development server
+- **ESBuild**: Fast JavaScript bundler for production builds
+- **TypeScript**: Type checking and compilation
+- **Tailwind CSS**: Utility-first CSS framework
 
-### Utility Libraries
-- **Zod**: TypeScript-first schema validation for API contracts and form validation
-- **date-fns**: Modern date utility library for date formatting and manipulation
-- **clsx**: Utility for constructing className strings conditionally
-- **nanoid**: URL-safe unique string ID generator for database records
-
-The application is designed to run seamlessly in the Replit environment while maintaining compatibility with standard Node.js deployments.
+### Runtime Dependencies
+- **Express.js**: Web application framework
+- **Drizzle ORM**: Type-safe SQL ORM
+- **TanStack Query**: Data fetching and caching library
+- **Zod**: Schema validation library
+- **Date-fns**: Date manipulation utilities
