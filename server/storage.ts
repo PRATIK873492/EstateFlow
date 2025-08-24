@@ -98,11 +98,16 @@ export class DatabaseStorage implements IStorage {
 
   // Property operations
   async getProperties(): Promise<PropertyWithDetails[]> {
-    return await db
+    const results = await db
       .select()
       .from(properties)
       .leftJoin(users, eq(properties.builderId, users.id))
       .orderBy(desc(properties.createdAt));
+    
+    return results.map(result => ({
+      ...result.properties,
+      builder: result.users || undefined,
+    }));
   }
 
   async getProperty(id: string): Promise<PropertyWithDetails | undefined> {
@@ -139,7 +144,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async searchProperties(query: string): Promise<PropertyWithDetails[]> {
-    return await db
+    const results = await db
       .select()
       .from(properties)
       .leftJoin(users, eq(properties.builderId, users.id))
@@ -150,6 +155,11 @@ export class DatabaseStorage implements IStorage {
         )
       )
       .orderBy(desc(properties.createdAt));
+    
+    return results.map(result => ({
+      ...result.properties,
+      builder: result.users || undefined,
+    }));
   }
 
   // Client operations
@@ -183,13 +193,20 @@ export class DatabaseStorage implements IStorage {
 
   // Booking operations
   async getBookings(): Promise<BookingWithDetails[]> {
-    return await db
+    const results = await db
       .select()
       .from(bookings)
       .leftJoin(properties, eq(bookings.propertyId, properties.id))
       .leftJoin(clients, eq(bookings.clientId, clients.id))
       .leftJoin(users, eq(bookings.agentId, users.id))
       .orderBy(desc(bookings.createdAt));
+    
+    return results.map(result => ({
+      ...result.bookings,
+      property: result.properties || undefined,
+      client: result.clients || undefined,
+      agent: result.users || undefined,
+    }));
   }
 
   async getBooking(id: string): Promise<BookingWithDetails | undefined> {
@@ -225,7 +242,7 @@ export class DatabaseStorage implements IStorage {
       return [];
     }
 
-    return await db
+    const results = await db
       .select()
       .from(bookings)
       .leftJoin(properties, eq(bookings.propertyId, properties.id))
@@ -233,6 +250,13 @@ export class DatabaseStorage implements IStorage {
       .leftJoin(users, eq(bookings.agentId, users.id))
       .where(whereCondition)
       .orderBy(desc(bookings.createdAt));
+    
+    return results.map(result => ({
+      ...result.bookings,
+      property: result.properties || undefined,
+      client: result.clients || undefined,
+      agent: result.users || undefined,
+    }));
   }
 
   async createBooking(booking: InsertBooking): Promise<Booking> {
