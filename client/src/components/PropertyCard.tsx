@@ -51,7 +51,7 @@ export default function PropertyCard({ booking, onViewDetails, onContactAgent }:
               <div className="flex-1">
                 <div className="flex items-center mb-2">
                   <Badge 
-                    className={getStatusColor(booking.status)}
+                    className={getStatusColor(booking.status || 'pending')}
                     data-testid={`status-badge-${booking.id}`}
                   >
                     {booking.status || 'Active'}
@@ -105,7 +105,7 @@ export default function PropertyCard({ booking, onViewDetails, onContactAgent }:
                     <div className="flex items-center text-sm text-gray-500">
                       <Calendar size={16} className="mr-1" />
                       <span data-testid={`last-updated-${booking.id}`}>
-                        Updated {new Date(booking.updatedAt || '').toLocaleDateString()}
+                        Updated {booking.updatedAt ? new Date(booking.updatedAt).toLocaleDateString() : 'N/A'}
                       </span>
                     </div>
                   </div>
@@ -135,7 +135,7 @@ export default function PropertyCard({ booking, onViewDetails, onContactAgent }:
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-gray-700">Registration Progress</span>
                 <span className="text-sm text-gray-600" data-testid={`progress-percentage-${booking.id}`}>
-                  {progress}%
+                  {progress || 0}%
                 </span>
               </div>
               <Progress 
@@ -144,10 +144,10 @@ export default function PropertyCard({ booking, onViewDetails, onContactAgent }:
                 data-testid={`progress-bar-${booking.id}`}
               />
               <div className="flex justify-between text-xs text-gray-500 mt-2">
-                <span className={progress > 0 ? "text-primary-600" : ""}>Agreement Signed</span>
-                <span className={progress > 25 ? "text-primary-600" : ""}>Legal Verification</span>
-                <span className={progress > 50 ? "text-primary-600" : ""}>Registration</span>
-                <span className={progress > 75 ? "text-primary-600" : ""}>Possession</span>
+                <span className={(progress || 0) > 0 ? "text-primary-600" : ""}>Agreement Signed</span>
+                <span className={(progress || 0) > 25 ? "text-primary-600" : ""}>Legal Verification</span>
+                <span className={(progress || 0) > 50 ? "text-primary-600" : ""}>Registration</span>
+                <span className={(progress || 0) > 75 ? "text-primary-600" : ""}>Possession</span>
               </div>
             </div>
           </div>

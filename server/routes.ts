@@ -116,7 +116,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "User not found" });
       }
 
-      const bookings = await storage.getBookingsByUser(userId, user.role);
+      const bookings = await storage.getBookingsByUser(userId, user.role || 'client');
       res.json(bookings);
     } catch (error) {
       console.error("Error fetching bookings:", error);
@@ -278,7 +278,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "User not found" });
       }
       
-      const stats = await storage.getUserStats(userId, user.role);
+      const stats = await storage.getUserStats(userId, user.role || 'client');
       res.json(stats);
     } catch (error) {
       console.error("Error fetching user stats:", error);

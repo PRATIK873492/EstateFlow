@@ -91,12 +91,12 @@ export default function RecentActivities() {
                       {activity.description}
                     </p>
                     <p className="text-xs text-gray-500 mt-1" data-testid={`activity-timestamp-${activity.id}`}>
-                      {new Date(activity.createdAt).toLocaleDateString('en-US', {
+                      {activity.createdAt ? new Date(activity.createdAt).toLocaleDateString('en-US', {
                         month: 'short',
                         day: 'numeric',
                         hour: '2-digit',
                         minute: '2-digit',
-                      })}
+                      }) : 'Unknown date'}
                     </p>
                   </div>
                 </div>

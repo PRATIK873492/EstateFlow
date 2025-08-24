@@ -18,7 +18,7 @@ import { Building, Bell, ChevronDown } from "lucide-react";
 
 export default function TopNavigation() {
   const { user } = useAuth();
-  const [selectedRole, setSelectedRole] = useState(user?.role || 'client');
+  const [selectedRole, setSelectedRole] = useState((user && typeof user === 'object' && user !== null && 'role' in user) ? user.role || 'client' : 'client');
 
   const handleLogout = () => {
     window.location.href = "/api/logout";
@@ -40,9 +40,9 @@ export default function TopNavigation() {
           <div className="flex items-center space-x-4">
             {/* Role Selector */}
             <div className="hidden md:block">
-              <Select value={selectedRole} onValueChange={setSelectedRole} data-testid="role-selector">
+              <Select value={selectedRole as string} onValueChange={setSelectedRole} data-testid="role-selector">
                 <SelectTrigger className="w-48">
-                  <SelectValue />
+                  <SelectValue placeholder="Select role" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="lawyer">Lawyer/Legal Advisor</SelectItem>
@@ -67,11 +67,11 @@ export default function TopNavigation() {
                 <Button variant="ghost" className="flex items-center space-x-2" data-testid="user-menu-trigger">
                   <img 
                     className="h-8 w-8 rounded-full bg-primary-100" 
-                    src={user?.profileImageUrl || `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32`}
+                    src={(user && typeof user === 'object' && user !== null && 'profileImageUrl' in user) ? (user.profileImageUrl as string) || `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32` : `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32`}
                     alt="User avatar" 
                   />
                   <span className="hidden md:block font-medium">
-                    {user?.firstName} {user?.lastName}
+                    {(user && typeof user === 'object' && user !== null && 'firstName' in user && 'lastName' in user) ? `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'User' : 'User'}
                   </span>
                   <ChevronDown size={16} />
                 </Button>

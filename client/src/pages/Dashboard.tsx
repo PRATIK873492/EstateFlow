@@ -20,7 +20,7 @@ import type { BookingWithDetails } from "@/types";
 export default function Dashboard() {
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const { data: bookings, isLoading } = useQuery<BookingWithDetails[]>({
     queryKey: ['/api/bookings'],
@@ -33,7 +33,7 @@ export default function Dashboard() {
       booking.property.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       booking.property.address.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesStatus = !statusFilter || booking.status === statusFilter;
+    const matchesStatus = !statusFilter || statusFilter === 'all' || booking.status === statusFilter;
     
     return matchesSearch && matchesStatus;
   }) || [];
@@ -116,7 +116,7 @@ export default function Dashboard() {
                 <SelectValue placeholder="All Status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Status</SelectItem>
+                <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
                 <SelectItem value="pending">Pending</SelectItem>
                 <SelectItem value="completed">Completed</SelectItem>

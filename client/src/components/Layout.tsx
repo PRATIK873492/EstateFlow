@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import TopNavigation from "./TopNavigation";
-import Sidebar from "./Sidebar";
+import TopNavigation from "@/components/TopNavigation";
+import Sidebar from "@/components/Sidebar";
 
 interface LayoutProps {
   children: ReactNode;
